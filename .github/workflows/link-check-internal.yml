@@ -32,7 +32,7 @@ jobs:
   # Determine which version/language combos to run
   setup-matrix:
     if: github.repository == 'github/docs-internal'
-    runs-on: ubuntu-latest
+    runs-on: blacksmith-4vcpu-ubuntu-2604
     outputs:
       matrix: ${{ steps.set-matrix.outputs.matrix }}
     steps:
@@ -71,7 +71,7 @@ jobs:
   check-internal-links:
     if: github.repository == 'github/docs-internal'
     needs: setup-matrix
-    runs-on: ubuntu-latest
+    runs-on: blacksmith-4vcpu-ubuntu-2604
     strategy:
       fail-fast: false
       matrix: ${{ fromJson(needs.setup-matrix.outputs.matrix) }}
@@ -200,7 +200,7 @@ jobs:
   create-report:
     if: always() && github.repository == 'github/docs-internal'
     needs: [setup-matrix, check-internal-links]
-    runs-on: ubuntu-latest
+    runs-on: blacksmith-4vcpu-ubuntu-2604
     permissions:
       contents: read
       issues: write

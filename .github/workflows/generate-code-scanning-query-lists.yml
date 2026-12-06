@@ -29,7 +29,7 @@ permissions:
 jobs:
   generate-security-query-lists:
     if: github.repository == 'github/docs-internal'
-    runs-on: ubuntu-latest
+    runs-on: blacksmith-4vcpu-ubuntu-2604
     steps:
       - name: Checkout repository code
         uses: actions/checkout@8e8c483db84b4bee98b60c0593521ed34d9990e8 # v6.0.1
@@ -95,7 +95,7 @@ jobs:
 
   generate-quality-query-lists:
     if: github.repository == 'github/docs-internal'
-    runs-on: ubuntu-latest
+    runs-on: blacksmith-4vcpu-ubuntu-2604
     steps:
       - name: Checkout repository code
         uses: actions/checkout@8e8c483db84b4bee98b60c0593521ed34d9990e8 # v6.0.1
@@ -157,7 +157,7 @@ jobs:
 
   create-pull-request:
     if: github.repository == 'github/docs-internal'
-    runs-on: ubuntu-latest
+    runs-on: blacksmith-4vcpu-ubuntu-2604
     permissions:
       contents: write
       pull-requests: write

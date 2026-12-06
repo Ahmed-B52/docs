@@ -18,7 +18,7 @@ permissions:
 jobs:
   readability-analysis:
     if: github.repository == 'github/docs-internal'
-    runs-on: ubuntu-latest
+    runs-on: blacksmith-4vcpu-ubuntu-2604
     timeout-minutes: 15
     outputs:
       has_report: ${{ steps.report.outputs.has_report }}
@@ -82,7 +82,7 @@ jobs:
   publish-report:
     if: github.repository == 'github/docs-internal' && needs.readability-analysis.outputs.has_report == 'true'
     needs: readability-analysis
-    runs-on: ubuntu-latest
+    runs-on: blacksmith-4vcpu-ubuntu-2604
     permissions:
       pull-requests: write
     steps:

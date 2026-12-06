@@ -17,7 +17,7 @@ jobs:
     if: >-
       github.event.label.name == 'Site Policy' &&
       github.repository == 'github/docs-internal'
-    runs-on: ubuntu-latest
+    runs-on: blacksmith-4vcpu-ubuntu-2604
     steps:
       - uses: peter-evans/create-or-update-comment@e8674b075228eee787fea43ef493e45ece1004c9
         with:

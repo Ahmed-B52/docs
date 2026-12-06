@@ -38,7 +38,7 @@ jobs:
   sync-docs:
     name: 'Sync SDK docs'
     if: github.repository == 'github/docs-internal'
-    runs-on: ubuntu-latest
+    runs-on: blacksmith-4vcpu-ubuntu-2604
     env:
       SDK_DOCS_TARGET: content/copilot/how-tos/copilot-sdk
       SYNC_BRANCH: sdk-docs/auto-sync

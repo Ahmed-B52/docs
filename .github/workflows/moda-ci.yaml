@@ -16,7 +16,7 @@ jobs:
   # Generate Vault keys
   ##########################
   set-vault-keys:
-    runs-on: ubuntu-latest
+    runs-on: blacksmith-4vcpu-ubuntu-2604
     outputs:
       modified_vault_keys: ${{ steps.modify_vault_keys.outputs.modified }}
     steps:

@@ -16,7 +16,7 @@ permissions:
 jobs:
   move-reopened-issue-to-triage:
     if: github.repository == 'github/docs'
-    runs-on: ubuntu-latest
+    runs-on: blacksmith-4vcpu-ubuntu-2604
     steps:
       - uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3
         with:

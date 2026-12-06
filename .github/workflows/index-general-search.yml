@@ -45,7 +45,7 @@ jobs:
     # Skip immediately if triggered by a non-successful Purge Fastly run.
     # This prevents skipped runs from canceling valid indexing runs via concurrency.
     if: ${{ github.repository == 'github/docs-internal' && (github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success') }}
-    runs-on: ubuntu-latest
+    runs-on: blacksmith-4vcpu-ubuntu-2604
     outputs:
       matrix: ${{ steps.set-matrix.outputs.result }}
     steps:
@@ -109,7 +109,7 @@ jobs:
     needs: figureOutMatrix
     name: Update indexes
     if: ${{ github.repository == 'github/docs-internal' && needs.figureOutMatrix.outputs.matrix != '[]' }}
-    runs-on: ubuntu-latest
+    runs-on: blacksmith-4vcpu-ubuntu-2604
     strategy:
       fail-fast: false
       # When it's only English (i.e. a simple array of ['en']), this value
@@ -258,7 +258,7 @@ jobs:
     name: Notify scraping failures
     needs: updateElasticsearchIndexes
     if: ${{ always() && github.repository == 'github/docs-internal' && github.event_name != 'workflow_dispatch' && needs.updateElasticsearchIndexes.result != 'cancelled' }}
-    runs-on: ubuntu-latest
+    runs-on: blacksmith-4vcpu-ubuntu-2604
     steps:
       - name: Check out repo
         uses: actions/checkout@8e8c483db84b4bee98b60c0593521ed34d9990e8 # v6.0.1

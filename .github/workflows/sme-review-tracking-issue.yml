@@ -18,7 +18,7 @@ permissions:
 
 jobs:
   create-sme-review-tracking-issue:
-    runs-on: ubuntu-latest
+    runs-on: blacksmith-4vcpu-ubuntu-2604
     if: github.repository == 'github/docs' && github.event.label.name == 'needs SME'
     steps:
       - id: create-issue

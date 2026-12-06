@@ -22,7 +22,7 @@ permissions:
 jobs:
   delete-orphan-translation-files:
     if: github.repository == 'github/docs-internal'
-    runs-on: ubuntu-latest
+    runs-on: blacksmith-4vcpu-ubuntu-2604
     strategy:
       fail-fast: false
       matrix:

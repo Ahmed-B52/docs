@@ -21,7 +21,7 @@ jobs:
   add-review-label:
     name: Add ready-for-doc-review label to DIY docs PRs
     if: github.repository == 'github/docs-internal' && github.event.pull_request.draft == false && github.actor != 'github-openapi-bot' && github.actor != 'docs-bot'
-    runs-on: ubuntu-latest
+    runs-on: blacksmith-4vcpu-ubuntu-2604
 
     steps:
       - name: Check out repo

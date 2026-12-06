@@ -16,7 +16,7 @@ jobs:
   add-requests-to-board:
     name: Add requests to board
     if: ${{ github.repository == 'github/docs-internal' }}
-    runs-on: ubuntu-latest
+    runs-on: blacksmith-4vcpu-ubuntu-2604
 
     steps:
       - name: Check out repo content

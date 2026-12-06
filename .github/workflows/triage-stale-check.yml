@@ -15,7 +15,7 @@ jobs:
   stale_contributor:
     name: Identify and close stale issues and PRs
     if: github.repository == 'github/docs'
-    runs-on: ubuntu-latest
+    runs-on: blacksmith-4vcpu-ubuntu-2604
     permissions:
       issues: write
       pull-requests: write
@@ -60,7 +60,7 @@ jobs:
   stale_staff:
     name: Remind staff about PRs waiting for review
     if: github.repository == 'github/docs'
-    runs-on: ubuntu-latest
+    runs-on: blacksmith-4vcpu-ubuntu-2604
     permissions:
       issues: write
       pull-requests: write

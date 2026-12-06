@@ -15,7 +15,7 @@ jobs:
     # It also only runs if PR is merged into the main branch.
     if: github.repository == 'github/docs-internal' && github.event.pull_request.merged == true && github.event.pull_request.base.ref == 'main'
 
-    runs-on: ubuntu-latest
+    runs-on: blacksmith-4vcpu-ubuntu-2604
 
     steps:
       - name: Check if PR author is in docs-content team

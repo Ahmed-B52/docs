@@ -20,7 +20,7 @@ on:
 
 jobs:
   copilot-setup-steps:
-    runs-on: ubuntu-latest
+    runs-on: blacksmith-4vcpu-ubuntu-2604
     if: github.repository == 'github/docs-internal' || github.repository == 'github/docs'
     permissions:
       contents: read
